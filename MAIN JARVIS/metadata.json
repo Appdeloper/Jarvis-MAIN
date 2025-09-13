@@ -1,0 +1,8 @@
+{
+  "name": "J.A.R.V.I.S. AI Assistant",
+  "description": "An advanced, voice-enabled AI assistant inspired by Iron Man's J.A.R.V.I.S. It uses Gemini for conversational intelligence and features a futuristic, interactive UI with speech-to-text and text-to-speech capabilities.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}

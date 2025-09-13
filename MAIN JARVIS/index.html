@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="matrix">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>J.A.R.V.I.S. AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap');
+
+      :root {
+        --bg-primary: #020617;
+        --bg-secondary: #0f172a;
+        --bg-tertiary: #1e293b;
+        --bg-interactive: rgba(14, 165, 233, 0.1);
+        --text-primary: #e0f2fe;
+        --text-secondary: #94a3b8;
+        --text-muted: #475569;
+        --border-primary: rgba(14, 165, 233, 0.3);
+        --border-secondary: rgba(56, 189, 248, 0.2);
+        --accent-primary: #0ea5e9;
+        --accent-primary-rgb: 14, 165, 233;
+        --accent-secondary: #38bdf8;
+        --accent-tertiary: #7dd3fc;
+        --accent-user-message: #4338ca;
+        --accent-ai-message: #0c4a6e;
+        --accent-success: #22c55e;
+        --accent-danger: #ef4444;
+      }
+
+      [data-theme="cyberpunk"] {
+        --bg-primary: #0d0221;
+        --bg-secondary: #241e4e;
+        --bg-tertiary: #2d2a5a;
+        --bg-interactive: rgba(249, 115, 22, 0.1);
+        --text-primary: #f5d0fe;
+        --text-secondary: #a855f7;
+        --text-muted: #581c87;
+        --border-primary: rgba(249, 115, 22, 0.4);
+        --border-secondary: rgba(253, 186, 116, 0.3);
+        --accent-primary: #f97316;
+        --accent-primary-rgb: 249, 115, 22;
+        --accent-secondary: #fb923c;
+        --accent-tertiary: #fdba74;
+        --accent-user-message: #c026d3;
+        --accent-ai-message: #581c87;
+        --accent-success: #fde047;
+        --accent-danger: #f43f5e;
+      }
+      
+      [data-theme="minimalist"] {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #e2e8f0;
+        --bg-tertiary: #cbd5e1;
+        --bg-interactive: rgba(30, 64, 175, 0.05);
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #94a3b8;
+        --border-primary: #94a3b8;
+        --border-secondary: #cbd5e1;
+        --accent-primary: #1e40af;
+        --accent-primary-rgb: 30, 64, 175;
+        --accent-secondary: #2563eb;
+        --accent-tertiary: #3b82f6;
+        --accent-user-message: #dbeafe;
+        --accent-ai-message: #f1f5f9;
+        --accent-success: #16a34a;
+        --accent-danger: #dc2626;
+      }
+
+      [data-theme="matrix"] {
+        --bg-primary: #050a05;
+        --bg-secondary: #0a140a;
+        --bg-tertiary: #141f14;
+        --bg-interactive: rgba(57, 255, 20, 0.05);
+        --text-primary: #e0f2fe;
+        --text-secondary: #39FF14;
+        --text-muted: #008F11;
+        --border-primary: rgba(57, 255, 20, 0.3);
+        --border-secondary: rgba(57, 255, 20, 0.2);
+        --accent-primary: #39FF14;
+        --accent-primary-rgb: 57, 255, 20;
+        --accent-secondary: #8CFF9E;
+        --accent-tertiary: #C8FFD4;
+        --accent-user-message: #005208;
+        --accent-ai-message: #003605;
+        --accent-success: #39FF14;
+        --accent-danger: #ff471a;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-primary);
+        transition: background-color 0.5s ease;
+      }
+      
+      [data-theme="classic-jarvis"] body {
+        background-image: 
+          radial-gradient(circle at center, var(--bg-interactive), transparent 50%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23083344' fill-opacity='0.4'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      [data-theme="cyberpunk"] body {
+        background-image: 
+          radial-gradient(circle at center, var(--bg-interactive), transparent 50%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%233d1766' fill-opacity='0.4'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      [data-theme="minimalist"] body {
+        background-image: 
+          radial-gradient(circle at center, var(--bg-interactive), transparent 50%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23cbd5e1' fill-opacity='0.4'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      [data-theme="matrix"] body {
+        background-image: 
+          radial-gradient(circle at center, var(--bg-interactive), transparent 50%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23008F11' fill-opacity='0.4'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* Custom Scrollbar for Webkit browsers */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-secondary);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--accent-primary);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-secondary);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/@babel/standalone@7.24.9/babel.min.js"></script>
+    <script type="text/babel" data-presets="react,typescript" data-type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
